@@ -1,20 +1,15 @@
 #pragma once
 
-#include "FUObjectArray.h"
+#include "Runtime/CoreUObject/UObject.h"
+#include "Runtime/CoreUObject/FUObjectArray.h"
 #include <cstddef>
 #include <concepts>
 
-class UObject;
-
-// 객체 해제 시 자동으로 널포인터를 반환하는 약한 참조 포인터
-//template<typename U = T>
-//	requires std::derived_from<U, UObject> 이거 여기에 선언하면 다른곳에서 순환오류 날수도있음
+// 약한 참조 포인터
 template<typename T>
 class TWeakObjectPtr
 {
 private:
-	//mutable T* RawPtr = nullptr;
-	//mutable uint32 ObjectUUID = 0;
 	uint32 ObjectIndex = 0;
 	uint32 ObjectUUID = 0;
 
@@ -52,30 +47,17 @@ public:
 	T* Get() const
 	{
 		if (ObjectUUID == 0)
-			return (nullptr);
+		{
+			return nullptr;
+		}
 
 		UObject* Object = FUObjectArray::Get().GetObjectByIndex(ObjectIndex);
 		if (Object == nullptr || Object->GetUUID() != ObjectUUID)
-			return (nullptr);
-		return (static_cast<T*>(Object));
+		{
+			return nullptr;
+		}
 
-		//if (RawPtr)
-		//{
-		//	// 생성자 실행 중 등록되어 식별자가 비어있던 경우 갱신
-		//	if (ObjectUUID == 0)
-		//	{
-		//		ObjectUUID = RawPtr->GetUUID();
-		//	}
-
-		//	if (FUObjectArray::Get().IsValid(RawPtr, ObjectUUID))
-		//	{
-		//		return RawPtr;
-		//	}
-		//	// 삭제된 객체인 경우 포인터 초기화
-		//	RawPtr = nullptr;
-		//	ObjectUUID = 0;
-		//}
-		//return nullptr;
+		return static_cast<T*>(Object);
 	}
 
 	T* operator->() const { return Get(); }

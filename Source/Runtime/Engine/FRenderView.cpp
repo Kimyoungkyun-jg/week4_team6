@@ -147,7 +147,7 @@ void FRenderView::RenderView(const FSceneView& View, const UScene& Scene, const 
 void FRenderView::BeginView(FVector2 TopLeftUV, FVector2 LengthUV, EViewModeIndex ViewMode, const FLightConstants& LightConstants)
 {
     // 에디터 뷰포트 렌더타겟 바인딩
-    Renderer.BindEditorViewportRenderTargets();
+    Renderer.BindEditorViewportRenderTargets(); //이거 for문 밖으로 빼야됨
     Renderer.SetViewportUV(TopLeftUV, LengthUV);
     Renderer.ClearDepth();
     Renderer.SetRenderMode(ViewMode);

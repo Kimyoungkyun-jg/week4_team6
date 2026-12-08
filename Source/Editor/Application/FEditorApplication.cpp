@@ -289,6 +289,7 @@ void FEditorApplication::Render() {
     const int EndIdx =
         Editor.bIsViewportSplit ? static_cast<int>(EditorViewports.size()) : 1;
 
+
     for (int i = StartIdx; i < EndIdx; ++i) {
         auto& EditorViewport = EditorViewports[i];
 
